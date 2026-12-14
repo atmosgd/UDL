@@ -7,8 +7,8 @@ const LEVELS = [
         status: "Upcoming",
         id: "Unlisted / Private",
         password: "N/A",
-        length: "N/A",
-        youtubeId: "",
+        length: "4 minutes and 53 seconds",
+        youtubeId: "9cC-r1Az450",
         progress: []
     },
     {
@@ -33,8 +33,8 @@ const LEVELS = [
         status: "Upcoming",
         id: "151825257",
         password: "Free copy",
-        length: "N/A",
-        youtubeId: "",
+        length: "1 minute and 25 seconds",
+        youtubeId: "mgNnWLCuE84",
         progress: []
     },
     {
@@ -45,8 +45,8 @@ const LEVELS = [
         status: "Open Verification",
         id: "10314379",
         password: "Free copy",
-        length: "N/A",
-        youtubeId: "",
+        length: "2 minutes and 7 seconds",
+        youtubeId: "KFXyfu2p0uM",
         progress: []
     },
     {
@@ -57,8 +57,8 @@ const LEVELS = [
         status: "Upcoming",
         id: "123680258 (Original) / 136013925 (Modified)",
         password: "Free copy",
-        length: "N/A",
-        youtubeId: "",
+        length: "3 minutes and 29 seconds",
+        youtubeId: "sIzd_Duli6A",
         progress: []
     },
     {
@@ -69,8 +69,8 @@ const LEVELS = [
         status: "Upcoming",
         id: "Unlisted / Private (109525252 showcase / 138039255 layout copy)",
         password: "Free copy (for public 2.2 copies)",
-        length: "N/A",
-        youtubeId: "",
+        length: "1 minute and 40 seconds",
+        youtubeId: "mL0y4HWpPlU",
         progress: []
     },
     {
@@ -81,8 +81,8 @@ const LEVELS = [
         status: "Upcoming",
         id: "102135018",
         password: "Free copy",
-        length: "N/A",
-        youtubeId: "",
+        length: "1 minute and 31 seconds",
+        youtubeId: "dkqD0JY9UNI",
         progress: []
     },
     {
@@ -105,8 +105,8 @@ const LEVELS = [
         status: "Upcoming",
         id: "136530685",
         password: "Free copy",
-        length: "N/A",
-        youtubeId: "",
+        length: "2 minutes and 19 seconds",
+        youtubeId: "BipoaXc-ASQ",
         progress: []
     },
     {
@@ -117,8 +117,8 @@ const LEVELS = [
         status: "Open Verification",
         id: "31325851",
         password: "Free copy",
-        length: "N/A",
-        youtubeId: "",
+        length: "4 minutes and 58 seconds",
+        youtubeId: "vkOT5Oooi2Q",
         progress: []
     },
     {
@@ -129,8 +129,8 @@ const LEVELS = [
         status: "Open Verification",
         id: "Unlisted / Private (Public copies exist via open verification)",
         password: "Free copy (Public 2.2 open verification copies)",
-        length: "N/A",
-        youtubeId: "",
+        length: "~1 minute and 27 seconds",
+        youtubeId: "3Nqt5O7ypsI",
         progress: []
     },
     {
@@ -141,8 +141,8 @@ const LEVELS = [
         status: "Upcoming",
         id: "81842690 (Updated) / 63676749 (Old)",
         password: "Free copy (Updated) / 123654 (Old)",
-        length: "N/A",
-        youtubeId: "",
+        length: "1 minute and 14 seconds",
+        youtubeId: "IKQwBwYEoqE",
         progress: []
     },
     {
@@ -153,8 +153,8 @@ const LEVELS = [
         status: "Upcoming",
         id: "96572223",
         password: "Unconfirmed / Not publicly listed",
-        length: "N/A",
-        youtubeId: "",
+        length: "2 minutes and 26 seconds",
+        youtubeId: "sMGJbKaVsYw",
         progress: []
     },
     {
@@ -165,8 +165,8 @@ const LEVELS = [
         status: "Upcoming",
         id: "Unlisted / Private",
         password: "N/A",
-        length: "N/A",
-        youtubeId: "",
+        length: "~5 minutes and 3 seconds",
+        youtubeId: "5l21Fiqjgk0",
         progress: []
     }
 ];
