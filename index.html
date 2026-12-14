@@ -7,27 +7,24 @@
     <link href="https://googleapis.com" rel="stylesheet" />
     <style>
         :root {
-            --bg-main: #06050a;
-            --bg-panel: #0f0d17;
-            --bg-card: #161224;
-            --border: #2b2247;
+            --bg-main: #07060b;
+            --bg-panel: #100e18;
+            --bg-card: #161324;
+            --bg-card-hover: #1e1933;
+            --border: #282142;
             --purple: #9d4edd;
             --purple-bright: #c77dff;
             --glow: rgba(157, 78, 221, 0.35);
-            --text: #f5f2fc;
-            --muted: #988eb3;
+            --text: #f4f1fa;
+            --muted: #9b92b3;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; }
-
         body {
             font-family: 'Lexend Deca', sans-serif;
             background: var(--bg-main);
             color: var(--text);
             min-height: 100vh;
         }
-
-        /* Top Bar */
         header {
             background: var(--bg-panel);
             border-bottom: 1px solid var(--border);
@@ -38,151 +35,275 @@
             flex-wrap: wrap;
             gap: 12px;
         }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .logo-badge {
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-badge {
             background: linear-gradient(135deg, #7b2cbf, #c77dff);
             padding: 6px 12px;
             border-radius: 12px;
             font-weight: 800;
-            box-shadow: 0 0 16px var(--glow);
+            box-shadow: 0 0 18px var(--glow);
         }
-
-        .tabs {
-            display: flex;
-            gap: 10px;
-        }
-
-        .tab-btn {
+        .nav-tabs { display: flex; gap: 10px; }
+        .nav-btn {
             background: var(--bg-card);
             color: var(--muted);
             border: 1px solid var(--border);
-            padding: 8px 16px;
+            padding: 9px 18px;
             border-radius: 14px;
             font-family: inherit;
             font-weight: 700;
             cursor: pointer;
         }
-
-        .tab-btn.active {
+        .nav-btn.active {
             background: var(--purple);
             color: #fff;
             border-color: var(--purple-bright);
-            box-shadow: 0 0 14px var(--glow);
+            box-shadow: 0 0 16px var(--glow);
         }
-
-        /* Pointercrate-style 2-Column Layout */
-        .layout {
-            max-width: 1240px;
+        .container {
+            max-width: 1260px;
             margin: 24px auto;
             padding: 0 18px;
             display: grid;
             grid-template-columns: 360px 1fr;
             gap: 22px;
         }
-
-        /* Left Sidebar Box */
-        .sidebar-box {
+        .sidebar { display: flex; flex-direction: column; gap: 10px; }
+        .search-box {
+            width: 100%;
             background: var(--bg-panel);
             border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 18px;
-            min-height: 500px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+            color: var(--text);
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-family: inherit;
+            outline: none;
         }
-
-        .placeholder-card {
-            background: var(--bg-card);
-            border: 1px dashed var(--border);
+        .level-item {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
             border-radius: 18px;
-            padding: 18px;
-            color: var(--muted);
-            text-align: center;
-            font-size: 0.9rem;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
         }
-
-        /* Right Main Viewer Box */
-        .viewer-box {
+        .level-item.active {
+            background: var(--bg-card);
+            border-color: var(--purple-bright);
+            box-shadow: 0 0 20px var(--glow);
+        }
+        .rank-pill {
+            background: #1d1730;
+            color: var(--purple-bright);
+            font-weight: 800;
+            min-width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .level-item.active .rank-pill { background: var(--purple); color: #fff; }
+        .detail-panel {
             background: var(--bg-panel);
             border: 1px solid var(--border);
             border-radius: 24px;
             padding: 26px;
-            min-height: 500px;
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 20px;
         }
-
-        .video-slot {
+        .video-wrapper {
+            position: relative;
             width: 100%;
-            aspect-ratio: 16 / 9;
-            background: var(--bg-card);
-            border: 1px dashed var(--border);
+            padding-top: 56.25%;
             border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--muted);
+            overflow: hidden;
+            background: #000;
         }
-
-        .stats-slots {
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%; border: 0;
+        }
+        .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
             gap: 12px;
         }
-
-        .stat-slot {
+        .stat-card {
             background: var(--bg-card);
-            border: 1px dashed var(--border);
+            border: 1px solid var(--border);
             border-radius: 18px;
-            padding: 18px;
-            text-align: center;
-            color: var(--muted);
+            padding: 16px;
+        }
+        .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+        .stat-value { font-size: 1.05rem; font-weight: 700; }
+        .creator-chip {
+            display: inline-block;
+            background: #231c38;
+            color: #e0c3fc;
+            padding: 5px 11px;
+            border-radius: 12px;
+            margin: 4px 6px 0 0;
             font-size: 0.85rem;
         }
-
-        @media (max-width: 820px) {
-            .layout { grid-template-columns: 1fr; }
+        .record-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border-radius: 14px;
+            margin-top: 8px;
         }
+        .record-link { color: var(--purple-bright); text-decoration: none; font-weight: 700; }
+        @media (max-width: 820px) { .container { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
     <header>
-        <div class="logo">
-            <div class="logo-badge">UDL</div>
+        <div class="brand">
+            <span class="brand-badge">UDL</span>
             <h2>The Upcoming Demonlist</h2>
         </div>
-        <div class="tabs">
-            <button class="tab-btn active">List</button>
-            <button class="tab-btn">Leaderboard</button>
-            <button class="tab-btn">Rules</button>
+        <div class="nav-tabs">
+            <button class="nav-btn active" onclick="showPage('list', this)">Upcoming List</button>
+            <button class="nav-btn" onclick="showPage('rules', this)">Rules</button>
         </div>
     </header>
 
-    <main class="layout">
-        <aside class="sidebar-box">
-            <div class="placeholder-card">#1 Level Slot</div>
-            <div class="placeholder-card">#2 Level Slot</div>
-            <div class="placeholder-card">#3 Level Slot</div>
+    <main id="listPage" class="container">
+        <aside class="sidebar">
+            <input type="text" id="searchBox" class="search-box" placeholder="Search demons..." oninput="drawSidebar()" />
+            <div id="sidebarList" class="sidebar"></div>
         </aside>
-
-        <section class="viewer-box">
-            <h2 style="color: var(--purple-bright);">Level Title Goes Here</h2>
-            <div class="video-slot">YouTube Showcase Slot</div>
-            <div class="stats-slots">
-                <div class="stat-slot">Verifier Slot</div>
-                <div class="stat-slot">Creators Slot</div>
-                <div class="stat-slot">Level ID Slot</div>
-                <div class="stat-slot">Progress Slot</div>
-            </div>
-        </section>
+        <section id="mainCard" class="detail-panel"></section>
     </main>
+
+    <section id="rulesPage" class="detail-panel" style="display: none; max-width: 820px; margin: 24px auto;">
+        <h2 style="color: var(--purple-bright);">UDL Rules</h2>
+        <p style="color: var(--muted);">1. Only unverified or open-verification Extreme Demons projected for the Top 50 qualify.</p>
+        <p style="color: var(--muted);">2. Progress runs must have raw footage, clicks/taps, and a cheat indicator.</p>
+    </section>
+
+    <script>
+        // ============================================================
+        // ADD OR EDIT YOUR LEVELS HERE!
+        // Top to bottom = #1, #2, #3...
+        // ============================================================
+        const LEVELS = [
+            {
+                name: "LEVEL_NAME_1",
+                host: "HOST_NAME",
+                creators: ["CREATOR_1", "CREATOR_2"],
+                verifier: "VERIFIER_NAME",
+                status: "STATUS_TEXT",
+                id: "LEVEL_ID",
+                password: "PASSWORD",
+                length: "LENGTH",
+                youtubeId: "YOUTUBE_VIDEO_ID",
+                progress: [
+                    { player: "PLAYER_NAME", percent: "PERCENT%", video: "YOUTUBE_LINK" }
+                ]
+            },
+            {
+                name: "LEVEL_NAME_2",
+                host: "HOST_NAME",
+                creators: ["CREATOR_1", "CREATOR_2"],
+                verifier: "VERIFIER_NAME",
+                status: "STATUS_TEXT",
+                id: "LEVEL_ID",
+                password: "PASSWORD",
+                length: "LENGTH",
+                youtubeId: "YOUTUBE_VIDEO_ID",
+                progress: []
+            }
+        ];
+
+        let activeIdx = 0;
+
+        function drawSidebar() {
+            const q = document.getElementById("searchBox").value.toLowerCase();
+            const box = document.getElementById("sidebarList");
+            box.innerHTML = "";
+
+            LEVELS.forEach((lvl, i) => {
+                if (!lvl.name.toLowerCase().includes(q) && !lvl.host.toLowerCase().includes(q)) return;
+
+                const item = document.createElement("div");
+                item.className = "level-item" + (i === activeIdx ? " active" : "");
+                item.onclick = () => {
+                    activeIdx = i;
+                    drawSidebar();
+                    drawDetails();
+                };
+                item.innerHTML = `
+                    <div class="rank-pill">#${i + 1}</div>
+                    <div>
+                        <h3 style="font-size: 1rem;">${lvl.name}</h3>
+                        <p style="font-size: 0.8rem; color: var(--muted);">Hosted by ${lvl.host}</p>
+                    </div>
+                `;
+                box.appendChild(item);
+            });
+        }
+
+        function drawDetails() {
+            const lvl = LEVELS[activeIdx] || LEVELS[0];
+            const card = document.getElementById("mainCard");
+
+            const chips = lvl.creators.map(c => `<span class="creator-chip">${c}</span>`).join("");
+            const runs = lvl.progress.length
+                ? lvl.progress.map(r => `
+                    <div class="record-row">
+                        <span><strong>${r.player}</strong> — ${r.percent}</span>
+                        <a class="record-link" href="${r.video}" target="_blank">Watch ↗</a>
+                    </div>
+                `).join("")
+                : `<p style="color: var(--muted); font-size: 0.88rem; margin-top: 6px;">No public runs yet.</p>`;
+
+            card.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <h2 style="font-size: 1.85rem; color: var(--purple-bright);">#${activeIdx + 1} — ${lvl.name}</h2>
+                        <p style="color: var(--muted);">Hosted by <strong>${lvl.host}</strong></p>
+                    </div>
+                    <span class="creator-chip" style="border: 1px solid var(--purple);">${lvl.status}</span>
+                </div>
+
+                <div class="video-wrapper">
+                    <iframe src="https://youtube.com{lvl.youtubeId}" allowfullscreen></iframe>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-label">Verifier</div><div class="stat-value">${lvl.verifier}</div></div>
+                    <div class="stat-card"><div class="stat-label">Level ID</div><div class="stat-value">${lvl.id}</div></div>
+                    <div class="stat-card"><div class="stat-label">Password</div><div class="stat-value">${lvl.password}</div></div>
+                    <div class="stat-card"><div class="stat-label">Length</div><div class="stat-value">${lvl.length}</div></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Creators</div>
+                    <div>${chips}</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Notable Progress & Runs</div>
+                    ${runs}
+                </div>
+            `;
+        }
+
+        function showPage(page, btn) {
+            document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById("listPage").style.display = page === "list" ? "grid" : "none";
+            document.getElementById("rulesPage").style.display = page === "rules" ? "block" : "none";
+        }
+
+        drawSidebar();
+        drawDetails();
+    </script>
 </body>
 </html>
