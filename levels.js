@@ -1,0 +1,172 @@
+const LEVELS = [
+    {
+        name: "Adramelech",
+        host: "Gxterne",
+        creators: ["Gxterne", "Exild", "and mega-collab team"],
+        verifier: "Open verification",
+        status: "Upcoming",
+        id: "Unlisted / Private",
+        password: "N/A",
+        length: "N/A",
+        youtubeId: "",
+        progress: []
+    },
+    {
+        name: "Aeternus",
+        host: "Riot, ryamu, pluff, icedcave, and Deadlox",
+        creators: ["Riot", "ryamu", "pluff", "icedcave", "Deadlox", "Burgadahz", "and more"],
+        verifier: "Open verification",
+        status: "Open Verification",
+        id: "102647436 (Riot) / 102646926 (ryamu)",
+        password: "Free copy",
+        length: "1 minute and 14 seconds",
+        youtubeId: "WIjuyPd3kck",
+        progress: [
+            { player: "Bacon", percent: "60-100", video: "https://youtube.com" }
+        ]
+    },
+    {
+        name: "The Human Limit",
+        host: "Sneze",
+        creators: ["The Elite", "Sneze", "mordoc7", "Blueskii", "dutchiee", "KlaurosssS", "Duque", "Sh3bam2", "Vnds", "HumbJumb", "nCarver", "Apunch", "XCHINES", "Peng", "ItsC", "ozmicWarrior", "Walghani", "FreddyDash", "pumpkiny", "seel", "xenith", "blizzard", "PurXion", "kngstn", "xVolo", "kalvinn", "Vexex", "rubrum"],
+        verifier: "Open verification",
+        status: "Upcoming",
+        id: "151825257",
+        password: "Free copy",
+        length: "N/A",
+        youtubeId: "",
+        progress: []
+    },
+    {
+        name: "Death Corridor (Original)",
+        host: "KaotikJumper",
+        creators: ["KaotikJumper"],
+        verifier: "Open verification",
+        status: "Open Verification",
+        id: "10314379",
+        password: "Free copy",
+        length: "N/A",
+        youtubeId: "",
+        progress: []
+    },
+    {
+        name: "Tsunami",
+        host: "OniLinkGD",
+        creators: ["OniLinkGD"],
+        verifier: "Open verification",
+        status: "Upcoming",
+        id: "123680258 (Original) / 136013925 (Modified)",
+        password: "Free copy",
+        length: "N/A",
+        youtubeId: "",
+        progress: []
+    },
+    {
+        name: "KOCMOC Unleashed",
+        host: "Cherry Team",
+        creators: ["Cherry Team"],
+        verifier: "Open verification",
+        status: "Upcoming",
+        id: "Unlisted / Private (109525252 showcase / 138039255 layout copy)",
+        password: "Free copy (for public 2.2 copies)",
+        length: "N/A",
+        youtubeId: "",
+        progress: []
+    },
+    {
+        name: "Angelicide",
+        host: "lexycat / Madison Yuko",
+        creators: ["lexycat", "Madison Yuko"],
+        verifier: "Open verification",
+        status: "Upcoming",
+        id: "102135018",
+        password: "Free copy",
+        length: "N/A",
+        youtubeId: "",
+        progress: []
+    },
+    {
+        name: "Deep Sea",
+        host: "Atmosgd",
+        creators: ["Atmosgd", "squeeg"],
+        verifier: "Open verification",
+        status: "Upcoming",
+        id: "N/A",
+        password: "N/A",
+        length: "N/A",
+        youtubeId: "",
+        progress: []
+    },
+    {
+        name: "Heliopolis",
+        host: "MindCap",
+        creators: ["MindCap", "and mega-collab team"],
+        verifier: "Open verification",
+        status: "Upcoming",
+        id: "136530685",
+        password: "Free copy",
+        length: "N/A",
+        youtubeId: "",
+        progress: []
+    },
+    {
+        name: "Exasperation",
+        host: "Thycket",
+        creators: ["Thycket"],
+        verifier: "Open verification",
+        status: "Open Verification",
+        id: "31325851",
+        password: "Free copy",
+        length: "N/A",
+        youtubeId: "",
+        progress: []
+    },
+    {
+        name: "Silent Clubstep II",
+        host: "Sailent",
+        creators: ["Sailent"],
+        verifier: "Open verification",
+        status: "Open Verification",
+        id: "Unlisted / Private (Public copies exist via open verification)",
+        password: "Free copy (Public 2.2 open verification copies)",
+        length: "N/A",
+        youtubeId: "",
+        progress: []
+    },
+    {
+        name: "Sweeping Demon II",
+        host: "Temp / Taiago",
+        creators: ["Temp", "and collab team"],
+        verifier: "Open verification",
+        status: "Upcoming",
+        id: "81842690 (Updated) / 63676749 (Old)",
+        password: "Free copy (Updated) / 123654 (Old)",
+        length: "N/A",
+        youtubeId: "",
+        progress: []
+    },
+    {
+        name: "Vehemence",
+        host: "Madison Yuko",
+        creators: ["Madison Yuko", "Xolarzz", "Snowdrift", "Arax", "Duke", "Pepsiako", "Zeroya", "Hyperdementia", "Crowlley", "WatchPiggy", "Not", "SakuraFX"],
+        verifier: "Open verification",
+        status: "Upcoming",
+        id: "96572223",
+        password: "Unconfirmed / Not publicly listed",
+        length: "N/A",
+        youtubeId: "",
+        progress: []
+    },
+    {
+        name: "WRATH",
+        host: "Inex",
+        creators: ["Cherry Team", "Inex", "Spmmia", "Winter", "Ivashka", "Pesll", "Zababno", "Bratki", "Dashhinoby", "Acvan", "Owly", "Catarsis", "Rinty", "Matrisix", "Goldcat", "Anton2282", "Axon", "Iten47", "Panvie", "Dimonchik"],
+        verifier: "Open verification",
+        status: "Upcoming",
+        id: "Unlisted / Private",
+        password: "N/A",
+        length: "N/A",
+        youtubeId: "",
+        progress: []
+    }
+];
