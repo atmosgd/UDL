@@ -10,7 +10,6 @@
             --bg-main: #07060b;
             --bg-panel: #100e18;
             --bg-card: #161324;
-            --bg-card-hover: #1e1933;
             --border: #282142;
             --purple: #9d4edd;
             --purple-bright: #c77dff;
@@ -21,7 +20,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Lexend Deca', sans-serif;
-            background: var(--bg-main);
+            background: radial-gradient(circle at top, #151026 0%, var(--bg-main) 65%);
             color: var(--text);
             min-height: 100vh;
         }
@@ -68,6 +67,7 @@
             grid-template-columns: 360px 1fr;
             gap: 22px;
         }
+        .single-page { max-width: 900px; margin: 24px auto; padding: 0 18px; }
         .sidebar { display: flex; flex-direction: column; gap: 10px; }
         .search-box {
             width: 100%;
@@ -123,21 +123,9 @@
             overflow: hidden;
             background: #000;
         }
-        .video-wrapper iframe {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%; border: 0;
-        }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 12px;
-        }
-        .stat-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 16px;
-        }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+        .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
         .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
         .stat-value { font-size: 1.05rem; font-weight: 700; }
         .creator-chip {
@@ -152,6 +140,7 @@
         .record-row {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             padding: 12px 16px;
             background: var(--bg-card);
             border-radius: 14px;
@@ -169,6 +158,7 @@
         </div>
         <div class="nav-tabs">
             <button class="nav-btn active" onclick="showPage('list', this)">Upcoming List</button>
+            <button class="nav-btn" onclick="showPage('leaderboard', this)">Leaderboard</button>
             <button class="nav-btn" onclick="showPage('rules', this)">Rules</button>
         </div>
     </header>
@@ -181,130 +171,229 @@
         <section id="mainCard" class="detail-panel"></section>
     </main>
 
-    <section id="rulesPage" class="detail-panel" style="display: none; max-width: 820px; margin: 24px auto;">
-        <h2 style="color: var(--purple-bright);">UDL Rules</h2>
-        <p style="color: var(--muted);">1. Only unverified or open-verification Extreme Demons projected for the Top 50 qualify.</p>
-        <p style="color: var(--muted);">2. Progress runs must have raw footage, clicks/taps, and a cheat indicator.</p>
+    <section id="leaderboardPage" class="single-page" style="display: none;">
+        <div class="detail-panel" id="leaderboardBox"></div>
     </section>
 
+    <section id="rulesPage" class="single-page" style="display: none;">
+        <div class="detail-panel">
+            <h2 style="color: var(--purple-bright);">UDL Rules</h2>
+            <p style="color: var(--muted);">1. Only unverified or open-verification Extreme Demons projected for the Top 50 qualify.</p>
+            <p style="color: var(--muted);">2. Progress runs must have raw footage, clicks/taps, and a cheat indicator.</p>
+        </div>
+    </section>
+    <script src="levels.js"></script>
     <script>
-        // ============================================================
-        // ADD OR EDIT YOUR LEVELS HERE!
-        // Top to bottom = #1, #2, #3...
-        // ============================================================
-        const LEVELS = [
-            
-                        {
-                name: "Aeternus",
-                host: "Riot",
-                creators: ["Riot", "ryamu", "pluff", "icedcave", "Deadlox"],
-                verifier: "Open verification",
-                status: "Not even close to verification",
-                id: "102646926",
-                password: "PASSWORD",
-                length: "1 minute and 14 seconds",
-                youtubeId: "WIjuyPd3kck",
-                progress: [
-                    { player: "Bacon", percent: "60-100", video: "YOUTUBE_LINK" }
-                ]
-            },
-            {
-                name: "LEVEL_NAME_2",
-                host: "HOST_NAME",
-                creators: ["CREATOR_1", "CREATOR_2"],
-                verifier: "VERIFIER_NAME",
-                status: "STATUS_TEXT",
-                id: "LEVEL_ID",
-                password: "PASSWORD",
-                length: "LENGTH",
-                youtubeId: "YOUTUBE_VIDEO_ID",
-                progress: []
-            }
-        ];
-
         let activeIdx = 0;
 
         function drawSidebar() {
+            if (typeof LEVELS === "undefined") return;
             const q = document.getElementById("searchBox").value.toLowerCase();
             const box = document.getElementById("sidebarList");
             box.innerHTML = "";
 
-            LEVELS.forEach((lvl, i) => {
+            LEVELS.forEach(function(lvl, i) {
                 if (!lvl.name.toLowerCase().includes(q) && !lvl.host.toLowerCase().includes(q)) return;
 
                 const item = document.createElement("div");
                 item.className = "level-item" + (i === activeIdx ? " active" : "");
-                item.onclick = () => {
+                item.onclick = function() {
                     activeIdx = i;
                     drawSidebar();
-                    drawDetails();
+                    drawDetail();
                 };
-                item.innerHTML = `
-                    <div class="rank-pill">#${i + 1}</div>
-                    <div>
-                        <h3 style="font-size: 1rem;">${lvl.name}</h3>
-                        <p style="font-size: 0.8rem; color: var(--muted);">Hosted by ${lvl.host}</p>
-                    </div>
-                `;
+
+                const pill = document.createElement("div");
+                pill.className = "rank-pill";
+                pill.textContent = "#" + (i + 1);
+
+                const info = document.createElement("div");
+                const title = document.createElement("div");
+                title.style.fontWeight = "700";
+                title.textContent = lvl.name;
+
+                const sub = document.createElement("div");
+                sub.style.fontSize = "0.85rem";
+                sub.style.color = "var(--muted)";
+                sub.textContent = "Hosted by " + lvl.host;
+
+                info.appendChild(title);
+                info.appendChild(sub);
+                item.appendChild(pill);
+                item.appendChild(info);
                 box.appendChild(item);
             });
         }
 
-        function drawDetails() {
-            const lvl = LEVELS[activeIdx] || LEVELS[0];
+        function drawDetail() {
+            if (typeof LEVELS === "undefined" || !LEVELS[activeIdx]) return;
+            const lvl = LEVELS[activeIdx];
             const card = document.getElementById("mainCard");
+            card.innerHTML = "";
 
-            const chips = lvl.creators.map(c => `<span class="creator-chip">${c}</span>`).join("");
-            const runs = lvl.progress.length
-                ? lvl.progress.map(r => `
-                    <div class="record-row">
-                        <span><strong>${r.player}</strong> — ${r.percent}</span>
-                        <a class="record-link" href="${r.video}" target="_blank">Watch ↗</a>
-                    </div>
-                `).join("")
-                : `<p style="color: var(--muted); font-size: 0.88rem; margin-top: 6px;">No public runs yet.</p>`;
+            const header = document.createElement("div");
+            header.style.display = "flex";
+            header.style.justifyContent = "space-between";
+            header.style.alignItems = "flex-start";
+            header.style.flexWrap = "wrap";
+            header.style.gap = "12px";
 
-            card.innerHTML = `
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                    <div>
-                        <h2 style="font-size: 1.85rem; color: var(--purple-bright);">#${activeIdx + 1} — ${lvl.name}</h2>
-                        <p style="color: var(--muted);">Hosted by <strong>${lvl.host}</strong></p>
-                    </div>
-                    <span class="creator-chip" style="border: 1px solid var(--purple);">${lvl.status}</span>
-                </div>
+            const titleWrap = document.createElement("div");
+            const h1 = document.createElement("h1");
+            h1.textContent = "#" + (activeIdx + 1) + " — " + lvl.name;
+            const hostP = document.createElement("p");
+            hostP.style.color = "var(--muted)";
+            hostP.textContent = "Hosted by " + lvl.host;
+            titleWrap.appendChild(h1);
+            titleWrap.appendChild(hostP);
 
-                <div class="video-wrapper">
-                    <iframe src="https://youtube.com{lvl.youtubeId}" allowfullscreen></iframe>
-                </div>
+            const badge = document.createElement("span");
+            badge.style.background = "#231c38";
+            badge.style.color = "var(--purple-bright)";
+            badge.style.border = "1px solid var(--border)";
+            badge.style.padding = "6px 14px";
+            badge.style.borderRadius = "999px";
+            badge.style.fontSize = "0.85rem";
+            badge.style.fontWeight = "700";
+            badge.textContent = lvl.status;
 
-                <div class="stats-grid">
-                    <div class="stat-card"><div class="stat-label">Verifier</div><div class="stat-value">${lvl.verifier}</div></div>
-                    <div class="stat-card"><div class="stat-label">Level ID</div><div class="stat-value">${lvl.id}</div></div>
-                    <div class="stat-card"><div class="stat-label">Password</div><div class="stat-value">${lvl.password}</div></div>
-                    <div class="stat-card"><div class="stat-label">Length</div><div class="stat-value">${lvl.length}</div></div>
-                </div>
+            header.appendChild(titleWrap);
+            header.appendChild(badge);
+            card.appendChild(header);
 
-                <div class="stat-card">
-                    <div class="stat-label">Creators</div>
-                    <div>${chips}</div>
-                </div>
+            const vidWrap = document.createElement("div");
+            vidWrap.className = "video-wrapper";
+            const frame = document.createElement("iframe");
+            frame.src = "https://" + "https://youtube.com" + lvl.youtubeId;
+            frame.allowFullscreen = true;
+            vidWrap.appendChild(frame);
+            card.appendChild(vidWrap);
 
-                <div class="stat-card">
-                    <div class="stat-label">Notable Progress & Runs</div>
-                    ${runs}
-                </div>
-            `;
+            const grid = document.createElement("div");
+            grid.className = "stats-grid";
+            [
+                ["Verifier", lvl.verifier],
+                ["Level ID", lvl.id],
+                ["Password", lvl.password],
+                ["Length", lvl.length]
+            ].forEach(function(pair) {
+                const sCard = document.createElement("div");
+                sCard.className = "stat-card";
+                const lbl = document.createElement("div");
+                lbl.className = "stat-label";
+                lbl.textContent = pair[0];
+                const val = document.createElement("div");
+                val.className = "stat-value";
+                val.textContent = pair[1];
+                sCard.appendChild(lbl);
+                sCard.appendChild(val);
+                grid.appendChild(sCard);
+            });
+            card.appendChild(grid);
+
+            const cCard = document.createElement("div");
+            cCard.className = "stat-card";
+            const cLbl = document.createElement("div");
+            cLbl.className = "stat-label";
+            cLbl.textContent = "Creators";
+            const cList = document.createElement("div");
+            lvl.creators.forEach(function(c) {
+                const chip = document.createElement("span");
+                chip.className = "creator-chip";
+                chip.textContent = c;
+                cList.appendChild(chip);
+            });
+            cCard.appendChild(cLbl);
+            cCard.appendChild(cList);
+            card.appendChild(cCard);
+
+            const pCard = document.createElement("div");
+            pCard.className = "stat-card";
+            const pLbl = document.createElement("div");
+            pLbl.className = "stat-label";
+            pLbl.textContent = "Notable Progress & Runs";
+            pCard.appendChild(pLbl);
+
+            if (lvl.progress.length === 0) {
+                const empty = document.createElement("p");
+                empty.style.color = "var(--muted)";
+                empty.style.marginTop = "6px";
+                empty.textContent = "No notable progress runs recorded yet.";
+                pCard.appendChild(empty);
+            } else {
+                lvl.progress.forEach(function(p) {
+                    const row = document.createElement("div");
+                    row.className = "record-row";
+                    const left = document.createElement("span");
+                    left.textContent = p.player + " — " + p.percent;
+                    const link = document.createElement("a");
+                    link.className = "record-link";
+                    link.href = p.video;
+                    link.target = "_blank";
+                    link.textContent = "Watch ↗";
+                    row.appendChild(left);
+                    row.appendChild(link);
+                    pCard.appendChild(row);
+                });
+            }
+            card.appendChild(pCard);
+        }
+
+        function drawLeaderboard() {
+            if (typeof LEVELS === "undefined") return;
+            const box = document.getElementById("leaderboardBox");
+            box.innerHTML = "";
+
+            const title = document.createElement("h2");
+            title.style.color = "var(--purple-bright)";
+            title.textContent = "Progress Leaderboard";
+            box.appendChild(title);
+
+            const counts = {};
+            LEVELS.forEach(function(lvl) {
+                lvl.progress.forEach(function(p) {
+                    if (!counts[p.player]) counts[p.player] = [];
+                    counts[p.player].push(lvl.name + " (" + p.percent + ")");
+                });
+            });
+
+            const players = Object.keys(counts).sort(function(a, b) {
+                return counts[b].length - counts[a].length;
+            });
+
+            if (players.length === 0) {
+                const empty = document.createElement("p");
+                empty.style.color = "var(--muted)";
+                empty.textContent = "No player progress runs added yet.";
+                box.appendChild(empty);
+                return;
+            }
+
+            players.forEach(function(player, idx) {
+                const row = document.createElement("div");
+                row.className = "record-row";
+                const left = document.createElement("span");
+                left.textContent = "#" + (idx + 1) + " " + player + " — " + counts[player].join(", ");
+                const right = document.createElement("strong");
+                right.style.color = "var(--purple-bright)";
+                right.textContent = counts[player].length + (counts[player].length === 1 ? " run" : " runs");
+                row.appendChild(left);
+                row.appendChild(right);
+                box.appendChild(row);
+            });
         }
 
         function showPage(page, btn) {
-            document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".nav-btn").forEach(function(b) { b.classList.remove("active"); });
             btn.classList.add("active");
             document.getElementById("listPage").style.display = page === "list" ? "grid" : "none";
+            document.getElementById("leaderboardPage").style.display = page === "leaderboard" ? "block" : "none";
             document.getElementById("rulesPage").style.display = page === "rules" ? "block" : "none";
         }
 
         drawSidebar();
-        drawDetails();
+        drawDetail();
+        drawLeaderboard();
     </script>
 </body>
 </html>
