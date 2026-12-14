@@ -146,7 +146,7 @@ const LEVELS = [
         progress: []
     },
     {
-        name: "Vehemence",
+        name: "Vehemance",
         host: "Madison Yuko",
         creators: ["Madison Yuko", "Xolarzz", "Snowdrift", "Arax", "Duke", "Pepsiako", "Zeroya", "Hyperdementia", "Crowlley", "WatchPiggy", "Not", "SakuraFX"],
         verifier: "Open verification",
