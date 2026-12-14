@@ -2,7 +2,7 @@ const LEVELS = [
     {
         name: "Adramelech",
         host: "Gxterne",
-        creators: ["Gxterne", "Exild", "and mega-collab team"],
+        creators: ["Gxterne", "FallingStar"],
         verifier: "Open verification",
         status: "Upcoming",
         id: "Unlisted / Private",
