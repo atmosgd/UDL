@@ -12,7 +12,7 @@ function getRunPoints(rank, percentStr) {
 
     if (isNaN(span) || span < 3) return 0;
 
-    const multiplier = 100 - (99 * (rank - 1)) / 149;
+    const multiplier = Number(((100 - (99 * (rank - 1)) / 149) / 100).toFixed(2));
     return span * multiplier;
 }
 
