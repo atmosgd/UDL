@@ -108,7 +108,7 @@ const LEVELS = [
         length: "2 minutes and 19 seconds",
         youtubeId: "BipoaXc-AS",
         progress: [
-            {player: "Zoink", percent: "80%", video: "https://m.twitch.tv/zoinkgd/clip/SoftRelentlessYakinikuPanicBasket-ZKK2i_zGq9V-ZzVa?desktop-redirect=true"
+            {player: "Zoink", percent: "80%", video: "https://m.twitch.tv/zoinkgd/clip/SoftRelentlessYakinikuPanicBasket-ZKK2i_zGq9V-ZzVa?desktop-redirect=true"}
              ]
     },
     {
