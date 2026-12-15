@@ -2,7 +2,7 @@ function getRunPoints(rank, percentStr) {
     if (rank < 1 || rank > 150) return 0;
 
     let span = 0;
-    const clean = String(percentStr).replace("%", "").trim();
+    const clean = String(percentStr).replace(/x\d+/gi, "").replace("%", "").trim();
     if (clean.includes("-")) {
         const parts = clean.split("-").map(Number);
         span = parts[1] - parts[0];
@@ -41,9 +41,12 @@ function drawLeaderboard() {
                 stats[p.player] = { points: 0, runs: [] };
             }
             stats[p.player].points += pts;
-            stats[p.player].runs.push(
-                lvl.name + " [" + p.percent + " • " + pts.toFixed(2) + " pts]"
-            );
+
+            // Clean up "80%x3" -> "80%" or "60-100" -> "60-100%" for display
+            let displayPct = String(p.percent).replace(/x\d+/gi, "").trim();
+            if (!displayPct.endsWith("%")) displayPct += "%";
+
+            stats[p.player].runs.push(lvl.name + " (" + displayPct + ")");
         });
     });
 
