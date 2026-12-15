@@ -13,7 +13,7 @@ const LEVELS = [
     },
     {
         name: "Aeternus",
-        host: "Riot, ryamu, pluff, icedcave, and Deadlox",
+        host: "Riot",
         creators: ["Riot", "ryamu", "pluff", "icedcave", "Deadlox", "Burgadahz", "and more"],
         verifier: "Open verification",
         status: "Upcoming",
@@ -22,7 +22,7 @@ const LEVELS = [
         length: "1 minute and 14 seconds",
         youtubeId: "WIjuyPd3kck",
         progress: [
-            { player: "Bacon", percent: "60-100", video: "https://youtube.com" }
+            { player: "Bacon", percent: "60-100", video: "https://youtu.be/m0gtnrgfoN0?is=RXgCUySRywD45P3v" }
         ]
     },
     {
@@ -106,8 +106,10 @@ const LEVELS = [
         id: "136530685",
         password: "Free copy",
         length: "2 minutes and 19 seconds",
-        youtubeId: "BipoaXc-ASQ",
-        progress: []
+        youtubeId: "BipoaXc-AS",
+        progress: [
+            {player: "Zoink", percent: "80%", video: "https://m.twitch.tv/zoinkgd/clip/SoftRelentlessYakinikuPanicBasket-ZKK2i_zGq9V-ZzVa?desktop-redirect=true"
+             ]
     },
     {
         name: "Exasperation",
