@@ -183,33 +183,15 @@
             <p style="color: var(--muted);">3. If the run you achieved is a WR or close then mention that in the discord submission.</p>
             <p style="color: var(--muted);">4. Submitted levels should include a full showcase video (botted or noclip run(if there is no provided video it will be replaced with an Eminem song) and realistic difficulty—no physically impossible levels or joke layouts.</p>
             <p style="color: var(--muted);">5. Levels must be finished or actively in progress with decent effort (no empty 1.0 block spam or stolen/copied levels without permission).</p>
-            <p style="color: var(--muted);">6. Verification Removal: Once an upcoming demon is officially verified, it will be moved off into the legacy list.</p>
+            <p style="color: var(--muted);">6. Verification Removal: Once an upcoming demon is officially verified, it will be moved off into the legacy list. </p>
             <p style="color: var(--muted);">7. Allowed Mods & Physics: Standard CBF (Click Between Frames) and Physics Bypass are allowed (up to 240fps for PB), while noclip, speedhacks, hitboxes, and macro/bot clicks are strictly banned.</p>
             <p style="color: var(--muted);">8. Minimum Progress Percentage: Progress runs only count if they are at least 3% of the level (to prevent spam(end screen and long transitions dont count))</p>
-            <p style="color: var(--muted);">9. No Stolen Footage: Submitting someone else's run or falsifying raw footage will result in a permanent ban from the list and Discord.</p>
+            <p style="color: var(--muted);">9. No Stolen Footage: Submitting someone else's run or falsifying raw footage will result in a permanent ban from the list and Discord. </p>
         </div>
     </section>
     <script src="levels.js"></script>
     <script>
         let activeIdx = 0;
-
-        function getRunPoints(rank, percentStr) {
-            if (rank < 1 || rank > 150) return 0;
-
-            let span = 0;
-            const clean = String(percentStr).replace("%", "").trim();
-            if (clean.includes("-")) {
-                const parts = clean.split("-").map(Number);
-                span = parts[1] - parts[0];
-            } else {
-                span = parseFloat(clean);
-            }
-
-            if (isNaN(span) || span < 3) return 0;
-
-            const multiplier = 100 - (99 * (rank - 1)) / 149;
-            return span * multiplier;
-        }
 
         function drawSidebar() {
             if (typeof LEVELS === "undefined") return;
@@ -286,15 +268,13 @@
             header.appendChild(badge);
             card.appendChild(header);
 
-            if (lvl.youtubeId) {
-                const vidWrap = document.createElement("div");
-                vidWrap.className = "video-wrapper";
-                const frame = document.createElement("iframe");
-                frame.src = "https://youtube.com" + lvl.youtubeId;
-                frame.allowFullscreen = true;
-                vidWrap.appendChild(frame);
-                card.appendChild(vidWrap);
-            }
+            const vidWrap = document.createElement("div");
+            vidWrap.className = "video-wrapper";
+            const frame = document.createElement("iframe");
+            frame.src = "https://" + "https://youtube.com" + lvl.youtubeId;
+            frame.allowFullscreen = true;
+            vidWrap.appendChild(frame);
+            card.appendChild(vidWrap);
 
             const grid = document.createElement("div");
             grid.className = "stats-grid";
@@ -341,7 +321,7 @@
             pLbl.textContent = "Notable Progress & Runs";
             pCard.appendChild(pLbl);
 
-            if (!lvl.progress || lvl.progress.length === 0) {
+            if (lvl.progress.length === 0) {
                 const empty = document.createElement("p");
                 empty.style.color = "var(--muted)";
                 empty.style.marginTop = "6px";
@@ -349,11 +329,10 @@
                 pCard.appendChild(empty);
             } else {
                 lvl.progress.forEach(function(p) {
-                    const pts = getRunPoints(activeIdx + 1, p.percent);
                     const row = document.createElement("div");
                     row.className = "record-row";
                     const left = document.createElement("span");
-                    left.textContent = p.player + " — " + p.percent + (pts > 0 ? " (" + pts.toFixed(2) + " pts)" : "");
+                    left.textContent = p.player + " — " + p.percent;
                     const link = document.createElement("a");
                     link.className = "record-link";
                     link.href = p.video;
@@ -377,34 +356,22 @@
             title.textContent = "Progress Leaderboard";
             box.appendChild(title);
 
-            const stats = {};
-
-            LEVELS.forEach(function(lvl, levelIndex) {
-                const currentRank = levelIndex + 1;
-                if (!lvl.progress) return;
-
+            const counts = {};
+            LEVELS.forEach(function(lvl) {
                 lvl.progress.forEach(function(p) {
-                    const pts = getRunPoints(currentRank, p.percent);
-                    if (pts <= 0) return;
-
-                    if (!stats[p.player]) {
-                        stats[p.player] = { points: 0, runs: [] };
-                    }
-                    stats[p.player].points += pts;
-                    stats[p.player].runs.push(
-                        lvl.name + " [" + p.percent + " • " + pts.toFixed(2) + " pts]"
-                    );
+                    if (!counts[p.player]) counts[p.player] = [];
+                    counts[p.player].push(lvl.name + " (" + p.percent + ")");
                 });
             });
 
-            const players = Object.keys(stats).sort(function(a, b) {
-                return stats[b].points - stats[a].points;
+            const players = Object.keys(counts).sort(function(a, b) {
+                return counts[b].length - counts[a].length;
             });
 
             if (players.length === 0) {
                 const empty = document.createElement("p");
                 empty.style.color = "var(--muted)";
-                empty.textContent = "No qualifying progress runs (3%+) added yet.";
+                empty.textContent = "No player progress runs added yet.";
                 box.appendChild(empty);
                 return;
             }
@@ -412,16 +379,11 @@
             players.forEach(function(player, idx) {
                 const row = document.createElement("div");
                 row.className = "record-row";
-
                 const left = document.createElement("span");
-                left.textContent = "#" + (idx + 1) + " " + player + " — " + stats[player].runs.join(", ");
-
+                left.textContent = "#" + (idx + 1) + " " + player + " — " + counts[player].join(", ");
                 const right = document.createElement("strong");
                 right.style.color = "var(--purple-bright)";
-                right.style.whiteSpace = "nowrap";
-                right.style.marginLeft = "12px";
-                right.textContent = stats[player].points.toFixed(2) + " pts";
-
+                right.textContent = counts[player].length + (counts[player].length === 1 ? " run" : " runs");
                 row.appendChild(left);
                 row.appendChild(right);
                 box.appendChild(row);
@@ -432,9 +394,13 @@
             document.querySelectorAll(".nav-btn").forEach(function(b) { b.classList.remove("active"); });
             btn.classList.add("active");
             document.getElementById("listPage").style.display = page === "list" ? "grid" : "none";
-document.getElementById("leaderboardPage").style.display = page === "leaderboard" ? "block" : "none";
-document.getElementById("rulesPage").style.display = page === "rules" ? "block" : "none";
-}
-drawSidebar();
-drawDetail();
-drawLeaderboard();
+            document.getElementById("leaderboardPage").style.display = page === "leaderboard" ? "block" : "none";
+            document.getElementById("rulesPage").style.display = page === "rules" ? "block" : "none";
+        }
+
+        drawSidebar();
+        drawDetail();
+        drawLeaderboard();
+    </script>
+</body>
+</html>
