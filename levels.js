@@ -35,6 +35,18 @@ const LEVELS = [
         youtubeId: "mgNnWLCuE84",
         progress: []
     }, 
+     {
+        name: "LiGHtmArE",
+        host: "eightos",
+        creators: ["eightos"],
+        verifier: "Open verification",
+        status: "Upcoming",
+        id: "77233362",
+        password: "Free copy",
+        length: "2 minutes and 55 seconds",
+        youtubeId: "f",
+        progress: []
+    }, 
     {
         name: "Aeternus",
         host: "Riot",
