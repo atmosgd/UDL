@@ -11,6 +11,18 @@ const LEVELS = [
         youtubeId: "9cC-r1Az450",
         progress: []
     },
+    {
+        name: "Perdition",
+        host: "SylenPaws",
+        creators: ["SylenPaws"],
+        verifier: "Open verification",
+        status: "Upcoming",
+        id: "145109287",
+        password: "Free copy",
+        length: "2 minutes and 54 seconds",
+        youtubeId: "muguf",
+        progress: []
+    }, 
        {
         name: "The Human Limit",
         host: "Sneze",
