@@ -11,6 +11,18 @@ const LEVELS = [
         youtubeId: "9cC-r1Az450",
         progress: []
     },
+       {
+        name: "The Human Limit",
+        host: "Sneze",
+        creators: ["The Elite", "Sneze", "mordoc7", "Blueskii", "dutchiee", "KlaurosssS", "Duque", "Sh3bam2", "Vnds", "HumbJumb", "nCarver", "Apunch", "XCHINES", "Peng", "ItsC", "ozmicWarrior", "Walghani", "FreddyDash", "pumpkiny", "seel", "xenith", "blizzard", "PurXion", "kngstn", "xVolo", "kalvinn", "Vexex", "rubrum"],
+        verifier: "Open verification",
+        status: "Upcoming",
+        id: "151825257",
+        password: "Free copy",
+        length: "1 minute and 25 seconds",
+        youtubeId: "mgNnWLCuE84",
+        progress: []
+    }, 
     {
         name: "Aeternus",
         host: "Riot",
@@ -25,18 +37,6 @@ const LEVELS = [
             { player: "Bacon", percent: "60-100", video: "https://youtu.be/m0gtnrgfoN0?is=RXgCUySRywD45P3v"},
             { player: "Shock", percent: "56-78", video: "https://youtu.be/E74Yj3lbUdY?is=MwNkvyfKN8p9C4X3"}
         ]
-    },
-    {
-        name: "The Human Limit",
-        host: "Sneze",
-        creators: ["The Elite", "Sneze", "mordoc7", "Blueskii", "dutchiee", "KlaurosssS", "Duque", "Sh3bam2", "Vnds", "HumbJumb", "nCarver", "Apunch", "XCHINES", "Peng", "ItsC", "ozmicWarrior", "Walghani", "FreddyDash", "pumpkiny", "seel", "xenith", "blizzard", "PurXion", "kngstn", "xVolo", "kalvinn", "Vexex", "rubrum"],
-        verifier: "Open verification",
-        status: "Upcoming",
-        id: "151825257",
-        password: "Free copy",
-        length: "1 minute and 25 seconds",
-        youtubeId: "mgNnWLCuE84",
-        progress: []
     },
     {
         name: "Death Corridor (Original)",
