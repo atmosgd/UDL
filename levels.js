@@ -23,7 +23,7 @@ const LEVELS = [
         youtubeId: "WIjuyPd3kck",
         progress: [
             { player: "Bacon", percent: "60-100", video: "https://youtu.be/m0gtnrgfoN0?is=RXgCUySRywD45P3v"},
-            { player: "shock", percent: "56-78", video: "https://youtu.be/E74Yj3lbUdY?is=MwNkvyfKN8p9C4X3"}
+            { player: "Shock", percent: "56-78", video: "https://youtu.be/E74Yj3lbUdY?is=MwNkvyfKN8p9C4X3"}
         ]
     },
     {
