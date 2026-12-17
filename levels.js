@@ -20,7 +20,7 @@ const LEVELS = [
         id: "145109287",
         password: "Free copy",
         length: "2 minutes and 54 seconds",
-        youtubeId: "muguf",
+        youtubeId: "BCfxWqHBSkI",
         progress: []
     }, 
        {
@@ -44,7 +44,7 @@ const LEVELS = [
         id: "77233362",
         password: "Free copy",
         length: "2 minutes and 55 seconds",
-        youtubeId: "f",
+        youtubeId: "e7u6-XATrDc",
         progress: []
     }, 
     {
@@ -119,7 +119,7 @@ const LEVELS = [
         id: "N/A",
         password: "N/A",
         length: "N/A",
-        youtubeId: "",
+        youtubeId: "8kN1UwuBNCg",
         progress: []
     },
     {
