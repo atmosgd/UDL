@@ -270,13 +270,23 @@
             card.appendChild(header);
 
             const vidWrap = document.createElement("div");
-            vidWrap.className = "video-wrapper";
-            const frame = document.createElement("iframe");
-            frame.src = "https://" + "https://youtube.com" + lvl.youtubeId;
-            frame.allowFullscreen = true;
-            vidWrap.appendChild(frame);
-            card.appendChild(vidWrap);
+vidWrap.className = "video-wrapper";
 
+if (lvl.youtubeId && lvl.youtubeId.length === 11) {
+    const frame = document.createElement("iframe");
+    frame.src = "https://youtube.com/" + "embed/" + lvl.youtubeId;
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    frame.allowFullscreen = true;
+    vidWrap.appendChild(frame);
+} else {
+    vidWrap.style.paddingTop = "0";
+    vidWrap.style.padding = "32px";
+    vidWrap.style.textAlign = "center";
+    vidWrap.style.color = "var(--muted)";
+    vidWrap.textContent = "No showcase video available yet.";
+}
+card.appendChild(vidWrap);
+            
             const grid = document.createElement("div");
             grid.className = "stats-grid";
             [
