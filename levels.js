@@ -204,7 +204,7 @@ const LEVELS = [
         status: "Upcoming",
         id: "86579072",
         password: "N/A",
-        length: "22tVWwmTie8",
+        length: "N/A",
         youtubeId: "22tVWwmTie8",
         progress: []
     },
