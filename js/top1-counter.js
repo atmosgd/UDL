@@ -1,5 +1,4 @@
-async function initAutoTop1Counter() {
-  // Creates the purple/black counter box automatically
+function initAutoTop1Counter() {
   const box = document.createElement("div");
   box.id = "top1-reign-box";
   box.style.cssText = `
@@ -8,7 +7,7 @@ async function initAutoTop1Counter() {
     border-radius: 10px;
     padding: 14px 20px;
     color: #f3e8ff;
-    font-family: sans-serif;
+    font-family: 'Lexend Deca', sans-serif;
     text-align: center;
     max-width: 440px;
     margin: 15px auto;
@@ -24,45 +23,43 @@ async function initAutoTop1Counter() {
     </div>
   `;
 
-  // Inserts the box at the top of your page (or inside #app if available)
-  const target = document.getElementById("app") || document.body;
-  target.prepend(box);
-
-  try {
-    // 1. Grab the #1 level filename from _list.json
-    const listRes = await fetch('./data/_list.json');
-    const list = await listRes.json();
-    const top1File = list[0];
-
-    // 2. Fetch that #1 level's JSON data
-    const levelRes = await fetch(`./data/${top1File}.json`);
-    const levelData = await levelRes.json();
-
-    document.getElementById("top1-title").innerText = `Current #1: ${levelData.name}`;
-
-    if (!levelData.top1Date) {
-      document.getElementById("reign-timer").innerText = "Top 1 date not set";
-      return;
-    }
-
-    const startTime = new Date(levelData.top1Date).getTime();
-
-    function updateTimer() {
-      const now = Date.now();
-      const diff = Math.max(0, now - startTime);
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-
-      document.getElementById("reign-timer").innerText = 
-        `Top 1 for: ${days} Day(s) ${hours} Hour(s)`;
-    }
-
-    updateTimer();
-    setInterval(updateTimer, 60000);
-  } catch (err) {
-    console.error("Failed to load Top 1 counter:", err);
+  // Inserts right below your header bar
+  const header = document.querySelector("header");
+  if (header) {
+    header.after(box);
+  } else {
+    document.body.prepend(box);
   }
+
+  // Checks for all-caps LEVELS from your levels.js
+  if (typeof LEVELS === "undefined" || !LEVELS[0]) {
+    document.getElementById("top1-title").innerText = "Error: LEVELS not found";
+    return;
+  }
+
+  const top1 = LEVELS[0];
+  document.getElementById("top1-title").innerText = `Current #1: ${top1.name}`;
+
+  if (!top1.top1Date) {
+    document.getElementById("reign-timer").innerText = "Add top1Date to #1 level";
+    return;
+  }
+
+  const startTime = new Date(top1.top1Date).getTime();
+
+  function updateTimer() {
+    const now = Date.now();
+    const diff = Math.max(0, now - startTime);
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+
+    document.getElementById("reign-timer").innerText = 
+      `Top 1 for: ${days} Day(s) ${hours} Hour(s)`;
+  }
+
+  updateTimer();
+  setInterval(updateTimer, 60000);
 }
 
 window.addEventListener("DOMContentLoaded", initAutoTop1Counter);
