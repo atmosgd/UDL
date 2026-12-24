@@ -7,6 +7,7 @@ const LEVELS = [
         status: "Upcoming",
         id: "Unlisted / Private",
         password: "N/A",
+        top1Date: "2026-12-16T00:00:00Z",
         length: "4 minutes and 53 seconds",
         youtubeId: "9cC-r1Az450",
         progress: []
