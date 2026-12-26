@@ -37,6 +37,18 @@ const LEVELS = [
         progress: []
     }, 
      {
+        name: "Deep Sea",
+        host: "Atmosgd",
+        creators: ["Atmosgd", "squeeg"],
+        verifier: "Squeeg",
+        status: "Upcoming",
+        id: "N/A",
+        password: "N/A",
+        length: "3 minutes 40 seconds",
+        youtubeId: "8kN1UwuBNCg",
+        progress: []
+    },
+     {
         name: "LiGHtmArE",
         host: "eightos",
         creators: ["eightos"],
@@ -109,18 +121,6 @@ const LEVELS = [
         password: "Free copy",
         length: "1 minute and 31 seconds",
         youtubeId: "dkqD0JY9UNI",
-        progress: []
-    },
-    {
-        name: "Deep Sea",
-        host: "Atmosgd",
-        creators: ["Atmosgd", "squeeg"],
-        verifier: "Squeeg",
-        status: "Upcoming",
-        id: "N/A",
-        password: "N/A",
-        length: "3 minutes 40 seconds",
-        youtubeId: "8kN1UwuBNCg",
         progress: []
     },
     {
